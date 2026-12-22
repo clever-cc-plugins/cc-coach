@@ -1,0 +1,21 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: PPTX tool
+        run: python3 -m unittest discover -s tests/pptx-tool -v
+      - name: Shared-file date stamping
+        run: bash tests/stamp-shared-files/test.sh
