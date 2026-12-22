@@ -7,6 +7,7 @@ Status: v1 skills implemented and registered in the marketplace catalog. See `do
 ## Commands
 
 - Test the pre-commit stamping script: `bash tests/stamp-shared-files/test.sh`
+- Test the PPTX tool (all commands except `render`): `python3 -m unittest discover -s tests/pptx-tool`
 
 ## Key Config Files
 
@@ -19,6 +20,7 @@ Status: v1 skills implemented and registered in the marketplace catalog. See `do
 | `.github/workflows/claude-code-review.yml`            | Auto-runs Claude Code review on PRs from trusted authors (owner/member/collaborator)           |
 | `.github/workflows/claude.yml`                        | Runs Claude Code on `@claude` mentions in issues/PR comments/reviews, gated to trusted authors |
 | `.github/workflows/release.yml`                       | Triggers the shared `clever-cc-plugins/.github` release workflow on push to `main`             |
+| `.github/workflows/tests.yml`                         | Runs the test commands above on PRs and pushes to main                                         |
 | `.gitignore`                                          | Git ignore patterns                                                                            |
 | `CLAUDE.md`                                           | Project instructions, loaded every message                                                     |
 | `plugins/cc-coach/.claude-plugin/plugin.json`         | Plugin manifest                                                                                |
