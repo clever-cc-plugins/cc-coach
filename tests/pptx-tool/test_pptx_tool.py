@@ -137,7 +137,8 @@ class PotxToPptxTests(TempDirTest):
         before, after = pt.Package(src), pt.Package(dst)
         self.assertEqual((before.kind(), after.kind()), ("potx", "pptx"))
         self.assertEqual(before.names, after.names)
-        self.assertEqual(before.read("ppt/slides/slide1.xml"), after.read("ppt/slides/slide1.xml"))
+        for name in before.names - {"[Content_Types].xml"}:
+            self.assertEqual(before.read(name), after.read(name), name)
 
     def test_an_existing_file_is_never_overwritten(self):
         src = build(self.dir / "t.potx", [slide(256, "A")], pt.CT_TEMPLATE)
@@ -147,8 +148,9 @@ class PotxToPptxTests(TempDirTest):
         self.assertEqual(dst.read_text(), "keep me")
 
     def test_presentations_and_macro_files_are_rejected(self):
-        for content_type, message in ((pt.CT_PRESENTATION, "already a .pptx"), (pt.CT_MACRO[1], "macro-enabled")):
-            with self.subTest(message):
+        for content_type, message in ((pt.CT_PRESENTATION, "already a .pptx"), (pt.CT_MACRO[0], "macro-enabled"),
+                                      (pt.CT_MACRO[1], "macro-enabled")):
+            with self.subTest(content_type):
                 src = build(self.dir / "src", [slide(256, "A")], content_type)
                 result = run_cli("potx-to-pptx", src, self.dir / "out.pptx")
                 self.assertEqual(result.returncode, 1)
