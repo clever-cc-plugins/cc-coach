@@ -198,6 +198,8 @@ Target path:
 
 **Ask before replacing**, as in Step 4: if the target path exists, ask with the same question before drafting. On **keep**, don't draft or write this file, and go on to Step 6.
 
+If `coaching-framework.md` was kept in Step 4, read it from disk and take the framework names and steps from it, not from the research files.
+
 Required YAML frontmatter — the `name:` field is the same in both modes:
 `<domain-name>`. Plugin skills are namespaced automatically as
 `cc-coach:<domain-name>`, so the skill's own `name:` field must never repeat the
