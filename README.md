@@ -90,7 +90,7 @@ Want a coach for a domain that isn't covered yet? Build one:
 /cc-coach:new-coaching-skill
 ```
 
-In a project, the new skill gets copies of the shared contract and learnings protocol; running the command again later offers to refresh outdated copies, asking before it overwrites anything.
+In a project, the new skill gets copies of the shared contract and learnings protocol; running the command again later offers to refresh outdated copies and asks before replacing them. A rerun for the same domain also rewrites that skill's own files without asking ([issue 16](https://github.com/clever-cc-plugins/cc-coach/issues/16)), so save your edits first.
 
 ---
 
