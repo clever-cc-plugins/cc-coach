@@ -29,7 +29,7 @@ below add only productivity-coach-specific behavior.
 
 Read `../_shared/learnings-protocol.md` and follow its **Recall** section. This skill has no enrichment source; personal
 productivity mechanics apply equally across career, creative, and personal contexts.
-Proceed directly to session framing.
+Do the contract's handover lookup, then proceed to session framing.
 
 ## Step 2: Session framing
 
@@ -92,8 +92,8 @@ the Procrastination`, `## Committed Action`).
 
 ## Step 5: Session-wrap save-prompt
 
-Follow the contract's save-prompt exactly, using tag `[cc-coach:productivity-coach]` for
-learnings and `context/productivity-coach-session-<YYYY-MM-DD>.md` for session summaries.
+Follow the contract's save-prompt and **Handover files** exactly, using tag
+`[cc-coach:productivity-coach]` for learnings.
 
 ### Example learnings entries
 

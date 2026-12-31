@@ -94,6 +94,14 @@ In a project, the new skill gets copies of the shared contract and learnings pro
 
 ---
 
+## Continuing a Topic
+
+When a conversation produces something worth keeping, the coach can save a handover to `context/coaching-<topic>.md`: goal, current state, decisions, rejected options, open questions, and next step. The next session with any coach finds it and asks whether to continue there. Nothing is written without your yes.
+
+The file holds personal content. If you don't want it in your Git history, say yes when the coach offers to add it to `.gitignore`.
+
+---
+
 ## Working with cc-career
 
 Installing [`cc-career`](https://github.com/clever-cc-plugins/cc-career) is optional. `career-coach` runs a standalone GROW-model session by default. If `cc-career` has produced a `career-plan.md` or `personal-branding-strategy.md` that is registered in your project's `## Context files` table, `career-coach` reads it and coaches against that specific plan instead of the generic framework. Neither plugin needs the other.

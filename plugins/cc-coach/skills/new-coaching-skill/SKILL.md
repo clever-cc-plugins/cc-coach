@@ -228,7 +228,8 @@ Required skill steps — write each as a level-2 heading, following the shape of
 
 - **Step 0-1: Recall learnings and load context (enrichment only)** — if area 4
   found a candidate enrichment source, name it here and state it is optional, never
-  gated. If no candidate exists (as with `life-coach`), state this step is a no-op.
+  gated. If no candidate exists (as with `life-coach`), state there is nothing to
+  load. Either way, the step also does the contract's handover lookup.
 - **Step 2: Session framing** — one line stating personalized vs. generic (or, if no
   enrichment source exists, just what the session will do).
 - **Step 3: Coaching conversation** — apply the framework(s) from
@@ -236,9 +237,8 @@ Required skill steps — write each as a level-2 heading, following the shape of
 - **Step 4: Delimited reply** — reference the contract's delimiter format directly
   rather than restating it.
 - **Step 5: Session-wrap save-prompt** — reference the contract's save-prompt
-  directly, with tag `[cc-coach:<domain-name>]` and
-  `context/<domain-name>-session-<YYYY-MM-DD>.md`, plus two example learnings
-  entries specific to this domain: one marked `(stated)` (the user's own words carry the content) and one marked `(inferred)` (the coach drew the conclusion and the user only agreed to save it), as the contract's save-prompt records them.
+  and **Handover files** directly, with tag `[cc-coach:<domain-name>]`, plus two
+  example learnings entries specific to this domain: one marked `(stated)` (the user's own words carry the content) and one marked `(inferred)` (the coach drew the conclusion and the user only agreed to save it), as the contract's save-prompt records them.
 
 **Then verify the draft against these non-negotiables, and fix every violation
 before writing the file:**

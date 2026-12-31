@@ -26,8 +26,8 @@ below add only networking-coach-specific behavior.
 ## Step 0-1: Recall learnings and load context (enrichment only)
 
 Read `../_shared/learnings-protocol.md` and follow its **Recall** section. This skill has no enrichment source; networking
-tactics apply equally across personal, professional, and career contexts. Proceed directly to
-session framing.
+tactics apply equally across personal, professional, and career contexts. Do the contract's
+handover lookup, then proceed to session framing.
 
 ## Step 2: Session framing
 
@@ -77,8 +77,8 @@ naming the stage or barrier (e.g. `## Reframing Rejection Risk`, `## Finding a T
 
 ## Step 5: Session-wrap save-prompt
 
-Follow the contract's save-prompt exactly, using tag `[cc-coach:networking-coach]` for
-learnings and `context/networking-coach-session-<YYYY-MM-DD>.md` for session summaries.
+Follow the contract's save-prompt and **Handover files** exactly, using tag
+`[cc-coach:networking-coach]` for learnings.
 
 ### Example learnings entries
 

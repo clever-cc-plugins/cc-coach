@@ -35,7 +35,8 @@ never by label or filename:
   `cc-career:personal-branding-strategy` if that plugin is installed)
 
 Neither is required. If absent, proceed with the generic framework — never ask an
-ask-once question or label anything DEGRADED; this skill has no gating.
+ask-once question or label anything DEGRADED; this skill has no gating. Then do the
+contract's handover lookup.
 
 ## Step 2: Session framing
 
@@ -91,8 +92,8 @@ Action`).
 
 ## Step 5: Session-wrap save-prompt
 
-Follow the contract's save-prompt exactly, using tag `[cc-coach:career-coach]` for
-learnings and `context/career-coach-session-<YYYY-MM-DD>.md` for session summaries.
+Follow the contract's save-prompt and **Handover files** exactly, using tag
+`[cc-coach:career-coach]` for learnings.
 
 ### Example learnings entries
 
