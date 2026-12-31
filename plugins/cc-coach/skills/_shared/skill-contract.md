@@ -62,7 +62,8 @@ register `/career-plan`'s output partway through."`
 
    1. Ask: `"Worth saving this? I can add a line to .claude/learnings.md (for
 future sessions to recall) or update the handover for this topic in
-context/coaching-<topic>.md (so a new session can continue it). Which, both, or
+context/coaching-<topic>.md (so a new session can continue it; that file holds
+personal content and ends up in Git history if committed). Which, both, or
 neither?"`
    2. If **learnings**: read `learnings-protocol.md` in this `_shared/` folder and record the observation per its **Writing** section, tagged `[cc-coach:<skill-name>]` with source `stated` when the user's own words carry the content (a preference, rule or decision they voiced), or `inferred` when you drew the conclusion from the conversation and the user only agreed to save it (agreeing to save is not stating a rule). Coaching skills have no separate feedback step, so follow the protocol's **Confirming** section right after writing.
    3. If **handover**: follow **Handover files** below.
@@ -110,6 +111,10 @@ Last updated: YYYY-MM-DD
 - **After creating a file:** offer once to register it in the `## Context files`
   table of `CLAUDE.md`, so that work without a coaching skill can find it, and say
   that other skills may then read it. Do not register it without an explicit yes.
-- **Later updates:** ask before each write, as the save-prompt does.
+- **Later updates:** ask before each write, as the save-prompt does. Before
+  writing to an existing handover, read the whole file; the first 10 lines from
+  the lookup do not count as having read it.
+- **Reopening:** when the person continues a closed topic and agrees to save it,
+  set `Status: open` again and say so.
 - **Closing:** set `Status: closed` when the person says the topic is done. You may
   ask, but do not decide it yourself.
