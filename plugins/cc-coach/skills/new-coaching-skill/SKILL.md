@@ -50,6 +50,16 @@ contains the flag `--plugin`.
 
 Store the mode — it controls output paths and @-imports in all subsequent steps.
 
+**End-user mode:** before looking for research files, check the shared copies from an earlier run, so that they can be refreshed without any. Step 4 copies them only once, so plugin updates never reach a project on their own. If `.claude/skills/_shared/skill-contract.md` or `.claude/skills/_shared/learnings-protocol.md` already exists, compare it with the plugin's copy at `${CLAUDE_SKILL_DIR}/../_shared/<file>`. For `skill-contract.md`, compare the `_Last updated: YYYY-MM-DD_` line (line 3); a project copy without that line counts as older, and identical dates say nothing. For `learnings-protocol.md`, compare contents instead (`diff -q`), because nobody should customize it and a hand-bumped date can be missed: identical files say nothing, and any difference counts as older. If the plugin's copy is newer (or, for the protocol, different), ask per file (for the protocol, say the copy "differs from the plugin's current version" instead of quoting dates):
+
+> "Your project's copy of `<file>` (last updated <project-date-or-'unknown'>) is older than the plugin's version (last updated <plugin-date>). Refresh it with the plugin's version? This overwrites any local edits to the file. (refresh / keep / show diff)"
+
+- **show diff**: run `diff .claude/skills/_shared/<file> "${CLAUDE_SKILL_DIR}/../_shared/<file>"`, show the output, then re-ask refresh or keep.
+- **refresh**: copy the plugin's file over the project's copy and confirm in one line.
+- **keep**: leave the file as it is; it will ask again the next time this skill runs in end-user mode.
+
+Never overwrite silently, because the project's copy may have been customized.
+
 ## Step 2: Find research files
 
 Check whether the staging folder exists and contains `.md` files:
@@ -122,15 +132,7 @@ For each gap, ask once:
 
 Create the skill folder.
 
-**End-user mode:** first check the shared copies from an earlier run. The copy below happens once, so plugin updates never reach a project on their own. If `.claude/skills/_shared/skill-contract.md` or `.claude/skills/_shared/learnings-protocol.md` already exists, compare it with the plugin's copy at `${CLAUDE_SKILL_DIR}/../_shared/<file>`. For `skill-contract.md`, compare the `_Last updated: YYYY-MM-DD_` line (line 3); a project copy without that line counts as older, and identical dates say nothing. For `learnings-protocol.md`, compare contents instead (`diff -q`), because nobody should customize it and a hand-bumped date can be missed: identical files say nothing, and any difference counts as older. If the plugin's copy is newer (or, for the protocol, different), ask per file (for the protocol, say the copy "differs from the plugin's current version" instead of quoting dates):
-
-> "Your project's copy of `<file>` (last updated <project-date-or-'unknown'>) is older than the plugin's version (last updated <plugin-date>). Refresh it with the plugin's version? This overwrites any local edits to the file. (refresh / keep / show diff)"
-
-- **show diff**: run `diff .claude/skills/_shared/<file> "${CLAUDE_SKILL_DIR}/../_shared/<file>"`, show the output, then re-ask refresh or keep.
-- **refresh**: copy the plugin's file over the project's copy and confirm in one line.
-- **keep**: leave the file as it is; it will ask again the next time this skill runs in end-user mode.
-
-Never overwrite silently, because the project's copy may have been customized. Then create the folders and copy only the files that are still missing:
+**End-user mode:** create the folders and copy only the shared files that are still missing (outdated ones were handled in Step 1):
 
 ```bash
 mkdir -p .claude/skills/<domain-name>
@@ -148,6 +150,12 @@ folder:
 ```bash
 mkdir -p plugins/cc-coach/skills/<domain-name>
 ```
+
+**Ask before replacing.** An earlier run may have left this file, and the user may have edited it since. Before drafting, check whether the target path below exists. If it does, ask:
+
+> "`<path>` already exists. Replace it with a newly generated version? This overwrites any local edits to the file. (replace / keep)"
+
+On **keep**, don't draft or write this file, and go on to the next step.
 
 **Draft first, for quality.** Synthesize `coaching-framework.md` from the research
 files, optimizing purely for a clear, well-organized coaching framework — don't
@@ -187,6 +195,8 @@ Target path:
 
 - **End-user mode:** `.claude/skills/<domain-name>/SKILL.md`
 - **Plugin-dev mode:** `plugins/cc-coach/skills/<domain-name>/SKILL.md`
+
+**Ask before replacing**, as in Step 4: if the target path exists, ask with the same question before drafting. On **keep**, don't draft or write this file, and go on to Step 6.
 
 Required YAML frontmatter — the `name:` field is the same in both modes:
 `<domain-name>`. Plugin skills are namespaced automatically as
@@ -272,6 +282,8 @@ Files written:
   <path>/coaching-framework.md
   <path>/SKILL.md
 ```
+
+List a file the user chose to keep under `Files kept unchanged:` instead, and leave its sections out of the knowledge-based list below.
 
 If any areas were synthesized from general knowledge:
 
