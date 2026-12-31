@@ -43,8 +43,9 @@ label or filename:
   slide workshop; note its path and don't open it until then.
 
 Neither is required. If absent, proceed with the generic rubric — never ask an
-ask-once question or label anything DEGRADED; this skill has no gating. A missing
-template only matters once the person asks for slide work (see Step 3b).
+ask-once question or label anything DEGRADED; this skill has no gating. Then do the
+contract's handover lookup.
+A missing template only matters once the person asks for slide work (see Step 3b).
 
 ## Step 2: Session framing
 
@@ -169,13 +170,13 @@ Structure`, `## Vocal Delivery`, `## Visual Delivery`). The devil's advocate pas
 
 ## Step 5: Session-wrap save-prompt
 
-Follow the contract's save-prompt exactly, using tag
-`[cc-coach:presentation-coach]` for learnings and
-`context/presentation-coach-session-<YYYY-MM-DD>.md` for session summaries. After
-slide work, a session summary also records the source file(s), the output path,
-which slides changed and how (from the `diff` result), placeholders still open, and
-what wasn't verified. When the devil's advocate pass ran, it also records the kept
-objections, where each is answered, and which are still open.
+Follow the contract's save-prompt and **Handover files** exactly, using tag
+`[cc-coach:presentation-coach]` for learnings. After slide
+work, the handover also gets a `## Slides` section with the source file(s), the
+output path, which slides changed and how (from the `diff` result), placeholders
+still open, and what wasn't verified. When the devil's advocate pass ran, an
+`## Objections` section records the kept objections, where each is answered, and
+which are still open.
 
 ### Example learnings entries
 

@@ -20,8 +20,9 @@ has no sibling-plugin enrichment source — personal life topics don't map to an
 other plugin in this ecosystem — so it always runs its generic session.
 
 This skill follows the shared step sequence in `../_shared/skill-contract.md`. Steps
-below add only life-coach-specific behavior. Step 1 (load context) is a no-op for
-this skill; skip straight to session framing.
+below add only life-coach-specific behavior. Step 1 (load context) has no
+enrichment source to load here; only the contract's handover lookup applies before
+session framing.
 
 ## Step 2: Session framing
 
@@ -79,8 +80,8 @@ header naming the stage (e.g. `## Wheel of Life`, `## Goal`, `## Committed Actio
 
 ## Step 5: Session-wrap save-prompt
 
-Follow the contract's save-prompt exactly, using tag `[cc-coach:life-coach]` for
-learnings and `context/life-coach-session-<YYYY-MM-DD>.md` for session summaries.
+Follow the contract's save-prompt and **Handover files** exactly, using tag
+`[cc-coach:life-coach]` for learnings.
 
 ### Example learnings entries
 
