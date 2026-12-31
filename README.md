@@ -96,7 +96,7 @@ In a project, the new skill gets copies of the shared contract and learnings pro
 
 ## Continuing a Topic
 
-When a conversation produces something worth keeping, the coach can save a handover to `context/coaching-<topic>.md`: goal, current state, decisions, rejected options, open questions, and next step. The next session with any coach finds it and asks whether to continue there. Nothing is written without your yes.
+When a conversation produces something worth keeping, the coach can save a handover to `context/coaching-<topic>.md`: goal, current state, decisions, rejected options, open questions, and next step. The next session with any coach finds it and asks whether to continue there. Nothing is written without your yes. A skill you built earlier with `/cc-coach:new-coaching-skill` gets this once you run that command again and let it refresh the project's copy of the contract.
 
 The file holds personal content. If you don't want it in your Git history, say yes when the coach offers to add it to `.gitignore`.
 

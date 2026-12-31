@@ -22,8 +22,9 @@ save-prompt tag.
 
    **Look for a handover** — every skill does this, including one without an
    enrichment source. Search for `context/coaching-*.md` and read only the first
-   lines of each (title, `Status`, `Last updated`, goal). Consider only files with
-   `Status: open`, whichever coach wrote them.
+   10 lines of each (title, `Status`, `Last updated`, goal). Consider the files
+   with `Status: open`, whichever coach wrote them; one without a `Status` line
+   counts as open. If the person asks for a closed topic, offer that one too.
 2. **Session framing** — before the first substantive question, state in one line
    whether this session is running personalized (enrichment source loaded, name it)
    or generic (no matching context found), and name the coaching framework being
@@ -36,7 +37,7 @@ register `/career-plan`'s output partway through."`
    yet), name it with its date and ask whether to continue there — for example
    `"I found an open handover on 'switching to a lead role' from 2026-12-02.
    Continue there?"` With several candidates, list them and let the person choose.
-   This question comes before the first coaching question. Read the whole file only
+   Ask this right after the framing line, before the first coaching question. Read the whole file only
    after a yes. If none fits, say nothing about handovers.
 3. **Coaching conversation** — apply the skill's named framework as a structured
    conversation, not a form to fill in silently. Ask one question at a time; wait
@@ -93,9 +94,11 @@ Last updated: YYYY-MM-DD
 
 - **Content:** each decision and rejected option carries its reason. Rewrite the
   sections so they describe the topic as it stands now instead of appending a log.
+  Take `Last updated` from today's date as the environment gives it, or ask.
   Leave out personal details the next session does not need. A skill may add a
-  section of its own when its SKILL.md says so.
-- **New topic:** propose a short kebab-case name and let the person confirm it. If a
+  section of its own, placed after `Next step`, when its SKILL.md says so.
+- **New topic:** first check whether an open handover already covers it under
+  another name, and if so, ask whether to update that one. Otherwise propose a short kebab-case name and let the person confirm it. If a
   file of that name exists, ask whether this is the same topic (update it, and
   reopen it if closed) or a different one (pick another name). Never overwrite a
   handover you have not read.
